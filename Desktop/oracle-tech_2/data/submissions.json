@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1769747876116",
+    "name": "Shankar acharya",
+    "email": "Acharyashanker1@gmail.com",
+    "phone": "9844901712",
+    "company": "grtdfgb",
+    "service": "software",
+    "message": "fgdfgvdgf",
+    "submittedAt": "2026-01-30T04:37:56.116Z"
+  },
+  {
+    "id": "1769748030257",
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "1234567890",
+    "company": "Test Co",
+    "service": "Consulting",
+    "message": "This is a test message",
+    "submittedAt": "2026-01-30T04:40:30.257Z"
+  }
+]

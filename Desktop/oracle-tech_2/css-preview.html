@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Preview</title>
+    <style>
+        /* Theme variables */
+        :root {
+            --color-background: #020617;
+            --color-foreground: #e5e7eb;
+            --color-accent: #dc2626;
+            --color-muted: #9ca3af;
+        }
+
+        [data-theme="dark"] {
+            --color-background: #020617;
+            --color-foreground: #e5e7eb;
+            --color-accent: #ef4444;
+            --color-muted: #9ca3af;
+        }
+
+        [data-theme="light"] {
+            --color-background: #ffffff;
+            --color-foreground: #0f172a;
+            --color-accent: #dc2626;
+            --color-muted: #6b7280;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, rgba(30,41,59,0.7), rgba(2,6,23,0.95) 45%, #000000);
+            color: var(--color-foreground);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: color-mix(in srgb, var(--color-background) 80%, white 20%);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-accent);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            filter: brightness(1.05);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        *:focus-visible {
+            outline: 2px solid #dc2626;
+            outline-offset: 2px;
+        }
+
+        /* Demo styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .theme-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: var(--color-accent);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--color-foreground);
+            margin-top: 40px;
+        }
+
+        .color-box {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .bg { background: var(--color-background); color: var(--color-foreground); border: 2px solid var(--color-foreground); }
+        .fg { background: var(--color-foreground); color: var(--color-background); }
+        .accent { background: var(--color-accent); color: white; }
+        .muted { background: var(--color-muted); color: white; }
+
+        .scroll-demo {
+            height: 300px;
+            overflow-y: scroll;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .muted-text {
+            color: var(--color-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switcher">
+        <button onclick="setTheme('dark')">Dark</button>
+        <button onclick="setTheme('light')">Light</button>
+        <button onclick="setTheme(null)">Auto</button>
+    </div>
+
+    <div class="container">
+        <h1>CSS Theme Preview</h1>
+
+        <div class="section">
+            <h2>Color Palette</h2>
+            <div class="color-box bg">Background</div>
+            <div class="color-box fg">Foreground</div>
+            <div class="color-box accent">Accent</div>
+            <div class="color-box muted">Muted</div>
+        </div>
+
+        <div class="section">
+            <h2>Typography</h2>
+            <p style="font-size: 1.5rem;">Large text in foreground color</p>
+            <p>Regular paragraph text using system font stack</p>
+            <p class="muted-text">Muted text for secondary information</p>
+            <a href="#" tabindex="0">Link with accent color (try focusing with Tab)</a>
+        </div>
+
+        <div class="section">
+            <h2>Custom Scrollbar Demo</h2>
+            <div class="scroll-demo">
+                <p>Scroll this box to see the custom red scrollbar:</p>
+                <p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p>
+                <p>Line 6</p><p>Line 7</p><p>Line 8</p><p>Line 9</p><p>Line 10</p>
+                <p>Line 11</p><p>Line 12</p><p>Line 13</p><p>Line 14</p><p>Line 15</p>
+                <p>Line 16</p><p>Line 17</p><p>Line 18</p><p>Line 19</p><p>Line 20</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Background Gradient</h2>
+            <p>The body uses a radial gradient from top-left:</p>
+            <code style="background: rgba(0,0,0,0.5); padding: 10px; display: block; border-radius: 5px;">
+                radial-gradient(circle at top left, rgba(30,41,59,0.7), rgba(2,6,23,0.95) 45%, #000000)
+            </code>
+        </div>
+
+        <div class="section">
+            <h2>Focus Styles</h2>
+            <button tabindex="0">Tab to focus this button</button>
+            <button tabindex="0" style="margin-left: 10px;">And this one</button>
+            <p class="muted-text">Press Tab to see the 2px red outline on focusable elements</p>
+        </div>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            if (theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        }
+    </script>
+</body>
+</html>

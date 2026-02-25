@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript/TypeScript Preview - Oracle Tech</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-background: #020617;
+            --color-foreground: #e5e7eb;
+            --color-accent: #dc2626;
+            --color-muted: #9ca3af;
+        }
+
+        [data-theme="light"] {
+            --color-background: #ffffff;
+            --color-foreground: #0f172a;
+            --color-accent: #dc2626;
+            --color-muted: #6b7280;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, rgba(30,41,59,0.7), rgba(2,6,23,0.95) 45%, #000000);
+            color: var(--color-foreground);
+            font-family: system-ui, -apple-system, sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        [data-theme="light"] body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        header {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: var(--color-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-text { line-height: 1.2; }
+        .logo-oracle { font-size: 12px; letter-spacing: 0.3em; color: var(--color-muted); }
+        .logo-tech { font-size: 18px; letter-spacing: 0.18em; color: var(--color-accent); font-weight: bold; }
+
+        nav { display: flex; gap: 30px; align-items: center; }
+        nav a {
+            text-decoration: none;
+            color: var(--color-foreground);
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+        nav a:hover { opacity: 0.7; }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-foreground);
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .theme-icon {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover .theme-icon {
+            transform: rotate(180deg);
+        }
+
+        .section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ef4444, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--color-accent);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--color-foreground);
+        }
+
+        .code-block {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .demo-box {
+            background: rgba(220,38,38,0.1);
+            border: 2px solid rgba(220,38,38,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .grid { display: grid; gap: 20px; margin: 20px 0; }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--color-accent);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(220,38,38,0.2);
+            border: 1px solid rgba(220,38,38,0.4);
+            color: #fecaca;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 20px rgba(220,38,38,0.5);
+        }
+
+        .state-display {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+
+        .state-key { color: #60a5fa; }
+        .state-value { color: #34d399; }
+
+        ul { padding-left: 20px; margin: 10px 0; }
+        li { margin: 5px 0; color: var(--color-foreground); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" id="logoLink">
+                <div class="logo-img">OT</div>
+                <div class="logo-text">
+                    <div class="logo-oracle">ORACLE</div>
+                    <div class="logo-tech">TECH</div>
+                </div>
+            </a>
+
+            <nav>
+                <a href="#" id="homeLink">Home</a>
+                <a href="#" id="aboutLink">About</a>
+                <a href="#services" id="servicesLink">Services</a>
+                <a href="#" id="contactLink">Contact</a>
+            </nav>
+
+            <button class="theme-toggle" id="themeToggle">
+                <svg class="theme-icon" id="themeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <!-- Icon will be updated by JS -->
+                </svg>
+                <span id="themeLabel">LIGHT</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>JavaScript/TypeScript Component Preview <span class="live-indicator"></span></h1>
+
+        <div class="section">
+            <h2>1. Theme Management System</h2>
+            <p>The header component implements a sophisticated theme system with localStorage persistence and OS preference detection.</p>
+
+            <div class="demo-box">
+                <h3>Live Theme State</h3>
+                <div class="state-display" id="themeState">
+                    <div><span class="state-key">currentTheme:</span> <span class="state-value" id="currentTheme">dark</span></div>
+                    <div><span class="state-key">storedTheme:</span> <span class="state-value" id="storedTheme">null</span></div>
+                    <div><span class="state-key">osPreference:</span> <span class="state-value" id="osPreference">dark</span></div>
+                    <div><span class="state-key">htmlAttribute:</span> <span class="state-value" id="htmlAttribute">dark</span></div>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px; color: var(--color-muted);">
+                    Click the theme toggle button in the header to see real-time state updates.
+                </p>
+            </div>
+
+            <div class="code-block">
+<pre>// Theme initialization (useEffect hook)
+useEffect(() => {
+  const saved = localStorage.getItem("oracle-theme");
+  if (saved === "light" || saved === "dark") {
+    setTheme(saved);
+    document.documentElement.setAttribute("data-theme", saved);
+    return;
+  }
+  const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+  const initial = prefersLight ? "light" : "dark";
+  setTheme(initial);
+  document.documentElement.setAttribute("data-theme", initial);
+}, []);
+
+// Theme persistence (useEffect hook)
+useEffect(() => {
+  localStorage.setItem("oracle-theme", theme);
+  document.documentElement.setAttribute("data-theme", theme);
+}, [theme]);</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. Event Handlers & State Management</h2>
+            <p>React components use state hooks and event handlers for interactivity.</p>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <span class="badge">useState Hook</span>
+                    <h3>State Declaration</h3>
+                    <p style="margin-top: 10px; font-size: 14px;">Components maintain local state for theme selection:</p>
+                    <div class="code-block">
+const [theme, setTheme] = useState&lt;"dark" | "light"&gt;("dark");</div>
+                </div>
+
+                <div class="card">
+                    <span class="badge">Event Handler</span>
+                    <h3>Toggle Function</h3>
+                    <p style="margin-top: 10px; font-size: 14px;">Theme toggle triggers state update:</p>
+                    <div class="code-block">
+onToggle={() => setTheme(theme === "dark" ? "light" : "dark")}</div>
+                </div>
+
+                <div class="card">
+                    <span class="badge">localStorage API</span>
+                    <h3>Persistence Layer</h3>
+                    <p style="margin-top: 10px; font-size: 14px;">Theme preference saved across sessions:</p>
+                    <div class="code-block">
+localStorage.setItem("oracle-theme", theme);
+const saved = localStorage.getItem("oracle-theme");</div>
+                </div>
+
+                <div class="card">
+                    <span class="badge">DOM Manipulation</span>
+                    <h3>Attribute Updates</h3>
+                    <p style="margin-top: 10px; font-size: 14px;">Direct HTML element manipulation:</p>
+                    <div class="code-block">
+document.documentElement.setAttribute("data-theme", theme);</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. Component Props & TypeScript Interfaces</h2>
+            <p>Type-safe component communication using TypeScript interfaces.</p>
+
+            <div class="demo-box">
+                <h3>ThemeToggle Component Interface</h3>
+                <div class="code-block">
+<pre>interface ThemeToggleProps {
+  theme: "dark" | "light";        // Union type for theme state
+  onToggle: () => void;            // Callback function with no return
+  className?: string;              // Optional CSS class string
+}
+
+export default function ThemeToggle({
+  theme,
+  onToggle,
+  className
+}: ThemeToggleProps) {
+  // Component implementation
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. Conditional Rendering</h2>
+            <p>Dynamic UI updates based on state values.</p>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <span class="badge">Ternary Operator</span>
+                    <h3>Icon Switching</h3>
+                    <div class="code-block">
+{theme === "dark" ? (
+  &lt;SunIcon /&gt;  // Show sun in dark mode
+) : (
+  &lt;MoonIcon /&gt; // Show moon in light mode
+)}</div>
+                </div>
+
+                <div class="card">
+                    <span class="badge">Conditional Classes</span>
+                    <h3>Dynamic Styling</h3>
+                    <div class="code-block">
+className={`${className ?? ""} flex items-center gap-2`}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>5. Browser API Integration</h2>
+            <p>JavaScript interfaces with native browser capabilities.</p>
+
+            <div class="code-block">
+<pre>// Media Query Detection
+const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+
+// Type Safety Check
+if (typeof window === "undefined") return;
+
+// Date Formatting
+const year = new Date().getFullYear(); // © 2026 Oracle Tech
+
+// LocalStorage Validation
+if (saved === "light" || saved === "dark") {
+  setTheme(saved as "dark" | "light");
+}</pre>
+            </div>
+        </div>
+
+        <div class="section" id="services">
+            <h2>6. Interactive Demo</h2>
+            <p>Test the theme system functionality:</p>
+
+            <div class="demo-box">
+                <h3>Actions</h3>
+                <button class="btn" onclick="testThemeToggle()">Toggle Theme</button>
+                <button class="btn" onclick="clearStorage()" style="margin-left: 10px; background: #6b7280;">Clear localStorage</button>
+                <button class="btn" onclick="detectOS()" style="margin-left: 10px; background: #059669;">Detect OS Preference</button>
+
+                <div id="actionLog" style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; min-height: 100px; font-family: monospace; font-size: 12px;">
+                    <div style="color: #60a5fa;">Console Log:</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>7. Key JavaScript Concepts Demonstrated</h2>
+            <ul>
+                <li><strong>React Hooks:</strong> useState, useEffect for state and lifecycle management</li>
+                <li><strong>TypeScript:</strong> Interface definitions, type safety, union types</li>
+                <li><strong>Event Handling:</strong> onClick, onChange event listeners</li>
+                <li><strong>Local Storage:</strong> Data persistence across browser sessions</li>
+                <li><strong>Conditional Rendering:</strong> Dynamic component rendering based on state</li>
+                <li><strong>CSS-in-JS:</strong> Dynamic class name generation and styling</li>
+                <li><strong>Media Queries:</strong> matchMedia API for OS preference detection</li>
+                <li><strong>DOM Manipulation:</strong> Direct element attribute updates</li>
+                <li><strong>Component Props:</strong> Parent-child communication pattern</li>
+                <li><strong>Accessibility:</strong> ARIA labels, screen reader support</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management Implementation (vanilla JS version of React code)
+        let currentTheme = 'dark';
+
+        function updateThemeState() {
+            document.getElementById('currentTheme').textContent = currentTheme;
+            document.getElementById('storedTheme').textContent = localStorage.getItem('oracle-theme') || 'null';
+            document.getElementById('osPreference').textContent =
+                window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.getElementById('htmlAttribute').textContent =
+                document.documentElement.getAttribute('data-theme');
+        }
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('oracle-theme', currentTheme);
+
+            // Update icon
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+
+            if (currentTheme === 'dark') {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.42 1.42M7.05 16.95l-1.42 1.42M18.36 18.36l-1.42-1.42M7.05 7.05L5.64 5.64" /><circle cx="12" cy="12" r="3" stroke-width="2" />';
+                label.textContent = 'LIGHT';
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />';
+                label.textContent = 'DARK';
+            }
+
+            updateThemeState();
+            log(`Theme toggled to: ${currentTheme}`);
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('oracle-theme');
+            if (saved === 'light' || saved === 'dark') {
+                currentTheme = saved;
+                document.documentElement.setAttribute('data-theme', saved);
+            } else {
+                const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+                currentTheme = prefersLight ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', currentTheme);
+            }
+
+            // Set initial icon
+            const icon = document.getElementById('themeIcon');
+            if (currentTheme === 'dark') {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.42 1.42M7.05 16.95l-1.42 1.42M18.36 18.36l-1.42-1.42M7.05 7.05L5.64 5.64" /><circle cx="12" cy="12" r="3" stroke-width="2" />';
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />';
+            }
+
+            updateThemeState();
+            log('Theme initialized from localStorage and OS preferences');
+        }
+
+        function log(message) {
+            const logDiv = document.getElementById('actionLog');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div style="color: #34d399; margin-top: 5px;">[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function testThemeToggle() {
+            log('testThemeToggle() called');
+            toggleTheme();
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('oracle-theme');
+            log('localStorage cleared');
+            updateThemeState();
+        }
+
+        function detectOS() {
+            const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            log(`OS preference detected: ${prefersLight ? 'light' : 'dark'} mode`);
+            log(`matchMedia API result: ${prefersLight}`);
+        }
+
+        // Event Listeners
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+        // Navigation click handlers
+        document.getElementById('homeLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            log('Navigation: Home clicked');
+        });
+
+        document.getElementById('aboutLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            log('Navigation: About clicked');
+        });
+
+        document.getElementById('servicesLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            log('Navigation: Services clicked (smooth scroll)');
+        });
+
+        document.getElementById('contactLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            log('Navigation: Contact clicked');
+        });
+
+        document.getElementById('logoLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            log('Logo clicked - would navigate to home');
+        });
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', initTheme);
+
+        // Monitor system theme changes
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+            log(`System theme changed to: ${e.matches ? 'light' : 'dark'}`);
+            updateThemeState();
+        });
+    </script>
+</body>
+</html>
